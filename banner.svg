@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+  <rect width="800" height="200" fill="#0a0e27"/>
+  <text x="50" y="110" font-family="monospace" font-size="48" font-weight="bold" fill="#00d9ff">
+    Afterbanks CLI
+  </text>
+  <text x="50" y="150" font-family="monospace" font-size="20" fill="#7dd3fc">
+    Spanish bank aggregation API
+  </text>
+  <rect x="680" y="60" width="80" height="50" rx="5" fill="none" stroke="#00d9ff" stroke-width="3"/>
+  <rect x="690" y="70" width="60" height="30" rx="3" fill="#00d9ff"/>
+  <line x1="700" y1="80" x2="740" y2="80" stroke="#0a0e27" stroke-width="2"/>
+  <line x1="700" y1="90" x2="730" y2="90" stroke="#0a0e27" stroke-width="2"/>
+</svg>

@@ -1,36 +1,50 @@
-# Afterbanks CLI - AI Agent Guide
+# Afterbanks CLI - Agent Guide
 
-This CLI provides programmatic access to the Afterbanks Open Banking API.
+This CLI provides access to Afterbanks' Spanish bank aggregation API.
 
-## Quick Start for AI Agents
+## Authentication
+
+Service key required. Get one at: https://www.afterbanks.com/
 
 ```bash
-afterbanks config set --service-key YOUR_KEY
-afterbanks accounts list
+afterbanks config set --service-key YOUR_SERVICE_KEY
 ```
 
-## Available Commands
+## Common Operations
 
-### config
-- `afterbanks config set --service-key <key>` - Set service key
-- `afterbanks config get <key>` - Get config value
-- `afterbanks config list` - Show all config
+### List Supported Banks
 
-### accounts
-- `afterbanks accounts list` - List all connected bank accounts
-- `afterbanks accounts get <account-id>` - Get account details
-- `afterbanks accounts balance <account-id>` - Get account balance
+```bash
+afterbanks banks --json
+```
 
-### transactions
-- `afterbanks transactions list [--account <id>] [--from YYYY-MM-DD] [--to YYYY-MM-DD]` - List transactions
-- `afterbanks transactions get <transaction-id>` - Get transaction details
+### Get Account Information
 
-### payments
-- `afterbanks payments create --from <account> --to <account> --amount <n> --currency <code> [--description <text>]` - Create payment
-- `afterbanks payments status <payment-id>` - Check payment status
+```bash
+# Get account data (requires bank credentials)
+afterbanks accounts <service-code> <username> <password> --json
+```
 
-## Tips for Agents
+### Check License Usage
 
-- All commands support `--json` for machine-readable output
-- Filter transactions: `afterbanks transactions list --json | jq '[.[] | select(.amount < 0)]'`
-- Always check payment status after creating a payment
+```bash
+afterbanks license --json
+```
+
+## Usage Patterns
+
+All commands support `--json` for machine-readable output. Perfect for:
+- Financial dashboards
+- Account aggregation services
+- Personal finance tools
+- Banking automation
+
+## Security Note
+
+Bank credentials are never stored. They're only used for the immediate API call.
+
+## Error Handling
+
+- Returns exit code 0 on success
+- Returns exit code 1 on error
+- Use `--json` and check exit codes in scripts

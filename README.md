@@ -1,3 +1,5 @@
+![Banner](https://raw.githubusercontent.com/ktmcp-cli/afterbanks/main/banner.svg)
+
 > "Six months ago, everyone was talking about MCPs. And I was like, screw MCPs. Every MCP would be better as a CLI."
 >
 > — [Peter Steinberger](https://twitter.com/steipete), Founder of OpenClaw
@@ -5,9 +7,17 @@
 
 # Afterbanks CLI
 
-Production-ready CLI for the [Afterbanks](https://afterbanks.com) Open Banking API. Access bank accounts, transactions, and payments directly from your terminal.
+> **⚠️ Unofficial CLI** - Not officially sponsored or affiliated with Afterbanks.
 
-> **Disclaimer**: This is an unofficial CLI tool and is not affiliated with, endorsed by, or supported by Afterbanks.
+A production-ready command-line interface for [Afterbanks](https://www.afterbanks.com/) — Spanish bank aggregation API. Access bank accounts, transactions, and balances from your terminal.
+
+## Features
+
+- **Bank Support** — List all supported Spanish banks
+- **Account Access** — Get account information and balances
+- **License Info** — Check API usage and quotas
+- **JSON output** — All commands support `--json` for scripting
+- **Colorized output** — Clean terminal output with chalk
 
 ## Installation
 
@@ -15,106 +25,69 @@ Production-ready CLI for the [Afterbanks](https://afterbanks.com) Open Banking A
 npm install -g @ktmcp-cli/afterbanks
 ```
 
-## Configuration
+## Quick Start
 
 ```bash
+# Get a service key at https://www.afterbanks.com/
 afterbanks config set --service-key YOUR_SERVICE_KEY
+
+# List supported banks
+afterbanks banks
+
+# Check license usage
+afterbanks license
+
+# Get account information
+afterbanks accounts <service-code> <username> <password>
 ```
 
-Get your service key at [afterbanks.com](https://afterbanks.com).
+## Commands
 
-## Usage
-
-### Configuration
+### Config
 
 ```bash
-# Set service key
-afterbanks config set --service-key YOUR_SERVICE_KEY
+afterbanks config set --service-key <key>
+afterbanks config show
+```
 
-# Show configuration
-afterbanks config list
+### Banks
 
-# Get a specific config value
-afterbanks config get serviceKey
+```bash
+afterbanks banks                   # List all supported banks
+afterbanks banks --json            # JSON output
 ```
 
 ### Accounts
 
 ```bash
-# List all connected bank accounts
-afterbanks accounts list
-
-# Get details for a specific account
-afterbanks accounts get ACCOUNT_ID
-
-# Get account balance
-afterbanks accounts balance ACCOUNT_ID
+afterbanks accounts <service> <user> <password>
+afterbanks accounts --json
 ```
 
-### Transactions
+### License
 
 ```bash
-# List all transactions
-afterbanks transactions list
-
-# Filter by account
-afterbanks transactions list --account ACCOUNT_ID
-
-# Filter by date range
-afterbanks transactions list --from 2024-01-01 --to 2024-12-31
-
-# Get a specific transaction
-afterbanks transactions get TRANSACTION_ID
+afterbanks license                 # Check usage information
+afterbanks license --json
 ```
 
-### Payments
+## JSON Output
+
+All commands support `--json` for structured output:
 
 ```bash
-# Create a payment
-afterbanks payments create \
-  --from SOURCE_ACCOUNT_ID \
-  --to DESTINATION_IBAN \
-  --amount 100.00 \
-  --currency EUR \
-  --description "Invoice payment"
-
-# Check payment status
-afterbanks payments status PAYMENT_ID
+afterbanks banks --json | jq '.[].service'
+afterbanks license --json | jq '.usage'
 ```
 
-### JSON Output
+## Why CLI > MCP?
 
-All commands support `--json` for machine-readable output:
+No server to run. No protocol overhead. Just install and go.
 
-```bash
-# List accounts as JSON
-afterbanks accounts list --json
-
-# Pipe to jq
-afterbanks accounts list --json | jq '.[] | {id: .accountNumber, balance, currency}'
-
-# Get transactions for scripting
-afterbanks transactions list --account ACCOUNT_ID --json | jq '[.[] | select(.amount < 0)] | length'
-```
-
-## Examples
-
-```bash
-# Check all account balances
-afterbanks accounts list --json | jq '.[] | {account: .description, balance, currency}'
-
-# Find large transactions
-afterbanks transactions list --account ACCOUNT_ID --json | jq '.[] | select(.amount > 1000)'
-
-# Create a payment and check its status
-afterbanks payments create --from ACC_ID --to IBAN --amount 250 --currency EUR
-afterbanks payments status PAYMENT_ID
-```
+- **Simpler** — Just a binary you call directly
+- **Composable** — Pipe to `jq`, `grep`, `awk`
+- **Scriptable** — Works in cron jobs, CI/CD, shell scripts
 
 ## License
 
-MIT
-
----
-
-Part of the [KTMCP CLI](https://killthemcp.com) project — replacing MCPs with simple, composable CLIs.
+MIT — Part of the [Kill The MCP](https://killthemcp.com) project.
